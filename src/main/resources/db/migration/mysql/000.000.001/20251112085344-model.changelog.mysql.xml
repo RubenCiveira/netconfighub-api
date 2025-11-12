@@ -1,0 +1,1005 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auto.generated" id="1825492372-1">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="_filestorer"/>
+            </not>
+        </preConditions>
+        <createTable tableName="_filestorer">
+            <column name="code" type="VARCHAR(250)">
+                <constraints nullable="false" primaryKey="true" unique="true"/>
+            </column>
+            <column defaultValueNumeric="0" name="temp" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mime" type="VARCHAR(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="upload" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bytes" type="LONGBLOB">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino._filestorer</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-2">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="_long_tasks"/>
+            </not>
+        </preConditions>
+        <createTable tableName="_long_tasks">
+            <column name="code" type="VARCHAR(250)">
+                <constraints nullable="false" primaryKey="true" unique="true"/>
+            </column>
+            <column name="actor" type="VARCHAR(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="creation" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValueComputed="NULL" name="completion" type="timestamp"/>
+            <column defaultValueComputed="NULL" name="expiration" type="timestamp"/>
+            <column name="progress" type="LONGTEXT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino._long_tasks</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-3">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="infrastructure_config_template"/>
+            </not>
+        </preConditions>
+        <createTable tableName="infrastructure_config_template">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.infrastructure_config_template</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-4">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="infrastructure_model"/>
+            </not>
+        </preConditions>
+        <createTable tableName="infrastructure_model">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="vendor" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.infrastructure_model</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-5">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="infrastructure_type"/>
+            </not>
+        </preConditions>
+        <createTable tableName="infrastructure_type">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.infrastructure_type</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-6">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="infrastructure_vendor"/>
+            </not>
+        </preConditions>
+        <createTable tableName="infrastructure_vendor">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.infrastructure_vendor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-7">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="installations_device_check"/>
+            </not>
+        </preConditions>
+        <createTable tableName="installations_device_check">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="checked_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="checked_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="details" type="VARCHAR(255)"/>
+            <column name="result" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="project_device" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.installations_device_check</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-8">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="installations_device_instance"/>
+            </not>
+        </preConditions>
+        <createTable tableName="installations_device_instance">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="installed_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="installed_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="model_photo" type="VARCHAR(255)"/>
+            <column name="placement_photo" type="VARCHAR(255)"/>
+            <column name="serial_number" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="serial_number_photo" type="VARCHAR(255)"/>
+            <column name="model" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="project_device" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.installations_device_instance</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-9">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="installations_project"/>
+            </not>
+        </preConditions>
+        <createTable tableName="installations_project">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="operation_mode" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="planned_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValueComputed="NULL" name="planned_config_at" type="timestamp"/>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="site" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.installations_project</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-10">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createTable tableName="installations_project_device">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValueComputed="NULL" name="pos_x" type="DECIMAL(19, 2)"/>
+            <column defaultValueComputed="NULL" name="pos_y" type="DECIMAL(19, 2)"/>
+            <column name="config_template" type="VARCHAR(255)"/>
+            <column name="floor" type="VARCHAR(255)"/>
+            <column name="model" type="VARCHAR(255)"/>
+            <column name="project" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-11">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="organization_client"/>
+            </not>
+        </preConditions>
+        <createTable tableName="organization_client">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BIT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.organization_client</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-12">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="organization_floor"/>
+            </not>
+        </preConditions>
+        <createTable tableName="organization_floor">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="image_path" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="site" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.organization_floor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-13">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="organization_site"/>
+            </not>
+        </preConditions>
+        <createTable tableName="organization_site">
+            <column name="uid" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="version" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP TABLE destino.organization_site</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-14">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_client"/>
+            <not>
+                <indexExists indexName="FL_CLIENT_NAME" tableName="organization_client"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_CLIENT_NAME" tableName="organization_client">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_CLIENT_NAME ON destino.organization_client</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-15">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_config_template"/>
+            <not>
+                <indexExists indexName="FL_CONFIG_TEMPLATE_NAME" tableName="infrastructure_config_template"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_CONFIG_TEMPLATE_NAME" tableName="infrastructure_config_template">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_CONFIG_TEMPLATE_NAME ON destino.infrastructure_config_template</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-16">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_check"/>
+            <not>
+                <indexExists indexName="FL_DEVICE_CHECK_PROJECT_DEVICE" tableName="installations_device_check"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_DEVICE_CHECK_PROJECT_DEVICE" tableName="installations_device_check">
+            <column name="project_device"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_DEVICE_CHECK_PROJECT_DEVICE ON destino.installations_device_check</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-17">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_check"/>
+            <not>
+                <indexExists indexName="FL_DEVICE_CHECK_RESULT" tableName="installations_device_check"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_DEVICE_CHECK_RESULT" tableName="installations_device_check">
+            <column name="result"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_DEVICE_CHECK_RESULT ON destino.installations_device_check</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-18">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_instance"/>
+            <not>
+                <indexExists indexName="FL_DEVICE_INSTANCE_MODELS" tableName="installations_device_instance"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_DEVICE_INSTANCE_MODELS" tableName="installations_device_instance">
+            <column name="model"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_DEVICE_INSTANCE_MODELS ON destino.installations_device_instance</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-19">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_instance"/>
+            <not>
+                <indexExists indexName="FL_DEVICE_INSTANCE_PROJECT_DEVICES" tableName="installations_device_instance"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_DEVICE_INSTANCE_PROJECT_DEVICES" tableName="installations_device_instance">
+            <column name="project_device"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_DEVICE_INSTANCE_PROJECT_DEVICES ON destino.installations_device_instance</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-20">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_floor"/>
+            <not>
+                <indexExists indexName="FL_FLOOR_SITES" tableName="organization_floor"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_FLOOR_SITES" tableName="organization_floor">
+            <column name="site"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_FLOOR_SITES ON destino.organization_floor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-21">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <indexExists indexName="FL_MODEL_TYPES" tableName="infrastructure_model"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_MODEL_TYPES" tableName="infrastructure_model">
+            <column name="type"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_MODEL_TYPES ON destino.infrastructure_model</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-22">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <indexExists indexName="FL_MODEL_VENDOR" tableName="infrastructure_model"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_MODEL_VENDOR" tableName="infrastructure_model">
+            <column name="vendor"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_MODEL_VENDOR ON destino.infrastructure_model</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-23">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_DEVICE_CONFIG_TEMPLATES" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_DEVICE_CONFIG_TEMPLATES" tableName="installations_project_device">
+            <column name="config_template"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_DEVICE_CONFIG_TEMPLATES ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-24">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_DEVICE_FLOORS" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_DEVICE_FLOORS" tableName="installations_project_device">
+            <column name="floor"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_DEVICE_FLOORS ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-25">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_DEVICE_MODEL" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_DEVICE_MODEL" tableName="installations_project_device">
+            <column name="model"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_DEVICE_MODEL ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-26">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_DEVICE_PROJECTS" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_DEVICE_PROJECTS" tableName="installations_project_device">
+            <column name="project"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_DEVICE_PROJECTS ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-27">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_DEVICE_TYPE" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_DEVICE_TYPE" tableName="installations_project_device">
+            <column name="type"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_DEVICE_TYPE ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-28">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_NAME" tableName="installations_project"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_NAME" tableName="installations_project">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_NAME ON destino.installations_project</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-29">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project"/>
+            <not>
+                <indexExists indexName="FL_PROJECT_SITES" tableName="installations_project"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_PROJECT_SITES" tableName="installations_project">
+            <column name="site"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_PROJECT_SITES ON destino.installations_project</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-30">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_site"/>
+            <not>
+                <indexExists indexName="FL_SITE_CLIENT" tableName="organization_site"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_SITE_CLIENT" tableName="organization_site">
+            <column name="client"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_SITE_CLIENT ON destino.organization_site</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-31">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_site"/>
+            <not>
+                <indexExists indexName="FL_SITE_NAME" tableName="organization_site"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_SITE_NAME" tableName="organization_site">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_SITE_NAME ON destino.organization_site</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-32">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_type"/>
+            <not>
+                <indexExists indexName="FL_TYPE_NAME" tableName="infrastructure_type"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_TYPE_NAME" tableName="infrastructure_type">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_TYPE_NAME ON destino.infrastructure_type</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-33">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_vendor"/>
+            <not>
+                <indexExists indexName="FL_VENDOR_NAME" tableName="infrastructure_vendor"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="FL_VENDOR_NAME" tableName="infrastructure_vendor">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX FL_VENDOR_NAME ON destino.infrastructure_vendor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-34">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_client"/>
+            <not>
+                <indexExists indexName="ST_CLIENT_NAME_DESC" tableName="organization_client"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_CLIENT_NAME_DESC" tableName="organization_client">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_CLIENT_NAME_DESC ON destino.organization_client</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-35">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_config_template"/>
+            <not>
+                <indexExists indexName="ST_CONFIG_TEMPLATE_NAME_DESC" tableName="infrastructure_config_template"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_CONFIG_TEMPLATE_NAME_DESC" tableName="infrastructure_config_template">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_CONFIG_TEMPLATE_NAME_DESC ON destino.infrastructure_config_template</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-36">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_check"/>
+            <not>
+                <indexExists indexName="ST_DEVICE_CHECK_RESULT_DESC" tableName="installations_device_check"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_DEVICE_CHECK_RESULT_DESC" tableName="installations_device_check">
+            <column descending="true" name="result"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_DEVICE_CHECK_RESULT_DESC ON destino.installations_device_check</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-37">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_floor"/>
+            <not>
+                <indexExists indexName="ST_FLOOR_NAME_ASC" tableName="organization_floor"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_FLOOR_NAME_ASC" tableName="organization_floor">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_FLOOR_NAME_ASC ON destino.organization_floor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-38">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_floor"/>
+            <not>
+                <indexExists indexName="ST_FLOOR_NAME_DESC" tableName="organization_floor"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_FLOOR_NAME_DESC" tableName="organization_floor">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_FLOOR_NAME_DESC ON destino.organization_floor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-39">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <indexExists indexName="ST_MODEL_NAME_ASC" tableName="infrastructure_model"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_MODEL_NAME_ASC" tableName="infrastructure_model">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_MODEL_NAME_ASC ON destino.infrastructure_model</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-40">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <indexExists indexName="ST_MODEL_NAME_DESC" tableName="infrastructure_model"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_MODEL_NAME_DESC" tableName="infrastructure_model">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_MODEL_NAME_DESC ON destino.infrastructure_model</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-41">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="ST_PROJECT_DEVICE_NAME_ASC" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_PROJECT_DEVICE_NAME_ASC" tableName="installations_project_device">
+            <column name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_PROJECT_DEVICE_NAME_ASC ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-42">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <indexExists indexName="ST_PROJECT_DEVICE_NAME_DESC" tableName="installations_project_device"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_PROJECT_DEVICE_NAME_DESC" tableName="installations_project_device">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_PROJECT_DEVICE_NAME_DESC ON destino.installations_project_device</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-43">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project"/>
+            <not>
+                <indexExists indexName="ST_PROJECT_NAME_DESC" tableName="installations_project"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_PROJECT_NAME_DESC" tableName="installations_project">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_PROJECT_NAME_DESC ON destino.installations_project</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-44">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_site"/>
+            <not>
+                <indexExists indexName="ST_SITE_NAME_DESC" tableName="organization_site"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_SITE_NAME_DESC" tableName="organization_site">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_SITE_NAME_DESC ON destino.organization_site</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-45">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_type"/>
+            <not>
+                <indexExists indexName="ST_TYPE_NAME_DESC" tableName="infrastructure_type"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_TYPE_NAME_DESC" tableName="infrastructure_type">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_TYPE_NAME_DESC ON destino.infrastructure_type</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-46">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_vendor"/>
+            <not>
+                <indexExists indexName="ST_VENDOR_NAME_DESC" tableName="infrastructure_vendor"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="ST_VENDOR_NAME_DESC" tableName="infrastructure_vendor">
+            <column descending="true" name="name"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX ST_VENDOR_NAME_DESC ON destino.infrastructure_vendor</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-47">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="_long_tasks"/>
+            <not>
+                <indexExists indexName="idx_long_tasks_code_actor" tableName="_long_tasks"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_long_tasks_code_actor" tableName="_long_tasks">
+            <column name="code"/>
+            <column name="actor"/>
+        </createIndex>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">DROP INDEX idx_long_tasks_code_actor ON destino._long_tasks</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-48">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <tableExists tableName="infrastructure_type"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INFRASTRUCTURE_MODEL_TYPE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="type" baseTableName="infrastructure_model" constraintName="FK_INFRASTRUCTURE_MODEL_TYPE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_type" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.infrastructure_model DROP FOREIGN KEY FK_INFRASTRUCTURE_MODEL_TYPE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-49">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="infrastructure_model"/>
+            <tableExists tableName="infrastructure_vendor"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INFRASTRUCTURE_MODEL_VENDOR"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="vendor" baseTableName="infrastructure_model" constraintName="FK_INFRASTRUCTURE_MODEL_VENDOR" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_vendor" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.infrastructure_model DROP FOREIGN KEY FK_INFRASTRUCTURE_MODEL_VENDOR</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-50">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_check"/>
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_DEVICE_CHECK_PROJECT_DEVICE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="project_device" baseTableName="installations_device_check" constraintName="FK_INSTALLATIONS_DEVICE_CHECK_PROJECT_DEVICE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="installations_project_device" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_device_check DROP FOREIGN KEY FK_INSTALLATIONS_DEVICE_CHECK_PROJECT_DEVICE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-51">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_instance"/>
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_DEVICE_INSTANCE_MODEL"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="model" baseTableName="installations_device_instance" constraintName="FK_INSTALLATIONS_DEVICE_INSTANCE_MODEL" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_model" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_device_instance DROP FOREIGN KEY FK_INSTALLATIONS_DEVICE_INSTANCE_MODEL</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-52">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_device_instance"/>
+            <tableExists tableName="installations_project_device"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_DEVICE_INSTANCE_PROJECT_DEVICE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="project_device" baseTableName="installations_device_instance" constraintName="FK_INSTALLATIONS_DEVICE_INSTANCE_PROJECT_DEVICE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="installations_project_device" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_device_instance DROP FOREIGN KEY FK_INSTALLATIONS_DEVICE_INSTANCE_PROJECT_DEVICE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-53">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <tableExists tableName="infrastructure_config_template"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_DEVICE_CONFIG_TEMPLATE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="config_template" baseTableName="installations_project_device" constraintName="FK_INSTALLATIONS_PROJECT_DEVICE_CONFIG_TEMPLATE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_config_template" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project_device DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_DEVICE_CONFIG_TEMPLATE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-54">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <tableExists tableName="organization_floor"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_DEVICE_FLOOR"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="floor" baseTableName="installations_project_device" constraintName="FK_INSTALLATIONS_PROJECT_DEVICE_FLOOR" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="organization_floor" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project_device DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_DEVICE_FLOOR</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-55">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <tableExists tableName="infrastructure_model"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_DEVICE_MODEL"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="model" baseTableName="installations_project_device" constraintName="FK_INSTALLATIONS_PROJECT_DEVICE_MODEL" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_model" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project_device DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_DEVICE_MODEL</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-56">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <tableExists tableName="installations_project"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_DEVICE_PROJECT"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="project" baseTableName="installations_project_device" constraintName="FK_INSTALLATIONS_PROJECT_DEVICE_PROJECT" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="installations_project" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project_device DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_DEVICE_PROJECT</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-57">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project_device"/>
+            <tableExists tableName="infrastructure_type"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_DEVICE_TYPE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="type" baseTableName="installations_project_device" constraintName="FK_INSTALLATIONS_PROJECT_DEVICE_TYPE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="infrastructure_type" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project_device DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_DEVICE_TYPE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-58">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="installations_project"/>
+            <tableExists tableName="organization_site"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_INSTALLATIONS_PROJECT_SITE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="site" baseTableName="installations_project" constraintName="FK_INSTALLATIONS_PROJECT_SITE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="organization_site" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.installations_project DROP FOREIGN KEY FK_INSTALLATIONS_PROJECT_SITE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-59">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_floor"/>
+            <tableExists tableName="organization_site"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_ORGANIZATION_FLOOR_SITE"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="site" baseTableName="organization_floor" constraintName="FK_ORGANIZATION_FLOOR_SITE" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="organization_site" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.organization_floor DROP FOREIGN KEY FK_ORGANIZATION_FLOOR_SITE</sql>
+        </rollback>
+    </changeSet>
+    <changeSet author="auto.generated" id="1825492372-60">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <tableExists tableName="organization_site"/>
+            <tableExists tableName="organization_client"/>
+            <not>
+                <foreignKeyConstraintExists foreignKeyName="FK_ORGANIZATION_SITE_CLIENT"/>
+            </not>
+        </preConditions>
+        <addForeignKeyConstraint baseColumnNames="client" baseTableName="organization_site" constraintName="FK_ORGANIZATION_SITE_CLIENT" deferrable="false" initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="uid" referencedTableName="organization_client" validate="true"/>
+        <rollback>
+            <sql splitStatements="true" stripComments="false">ALTER TABLE destino.organization_site DROP FOREIGN KEY FK_ORGANIZATION_SITE_CLIENT</sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

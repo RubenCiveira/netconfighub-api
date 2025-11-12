@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.21.xsd">
+  <include file="000.000.001/20251112082654-model.changelog.mysql.xml" relativeToChangelogFile="true"/>
+<include file="000.000.001/20251112085344-model.changelog.mysql.xml" relativeToChangelogFile="true"/>
+</databaseChangeLog>
